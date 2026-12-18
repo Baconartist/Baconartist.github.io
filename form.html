@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Book a TikTok promotion with @vmmatica." />
   <title>Book a promotion — @vmmatica</title>
-  <link rel="stylesheet" href="styles.css?v=layout-20260822" />
+  <link rel="stylesheet" href="icons.css?v=20261217" />
+  <link rel="stylesheet" href="styles.css?v=20261217" />
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +18,7 @@
   </header>
 
   <main class="checkout-shell">
-    <a class="back-link" href="clients/">← Back to promotions</a>
+    <a class="back-link" href="clients/"><span class="arrow arrow-left" aria-hidden="true"></span> Back to promotions</a>
     <div class="checkout-layout">
       <section class="checkout-intro" aria-labelledby="checkout-title">
         <p class="eyebrow">Booking</p>
@@ -40,10 +41,10 @@
             <div>
               <label for="plan">Placement</label>
               <select id="plan" required>
-                <option value="vmmatica" data-price="20" data-status="Limited">@vmmatica — $20 per post</option>
-                <option value="vpolariss" data-price="18" data-status="Active">@vpolariss — $18 per post</option>
-                <option value="vjubzzs" data-price="15" data-status="Active">@vjubzzs — $15 per post</option>
-                <option value="campaign" data-price="45" data-status="Active">Campaign Mini — $45 per cycle</option>
+                <option value="vmmatica" data-price="20" data-status="Limited">@vmmatica at $20 per post</option>
+                <option value="vpolariss" data-price="18" data-status="Active">@vpolariss at $18 per post</option>
+                <option value="vjubzzs" data-price="15" data-status="Active">@vjubzzs at $15 per post</option>
+                <option value="campaign" data-price="45" data-status="Active">Campaign Mini at $45 per cycle</option>
               </select>
             </div>
             <div>
@@ -58,13 +59,13 @@
               <input id="email" name="buyer_email" type="email" autocomplete="email" placeholder="you@example.com" required />
             </div>
             <div>
-              <label for="name">Artist / brand name</label>
+              <label for="name">Artist or brand name</label>
               <input id="name" name="artist_brand" type="text" autocomplete="organization" placeholder="Your name or brand" required />
             </div>
           </div>
 
           <div>
-            <label for="brief">Creative brief / requirements</label>
+            <label for="brief">Creative brief and requirements</label>
             <textarea id="brief" name="creative_brief" placeholder="Goals, audio link(s), deadlines, must-haves, talking points…"></textarea>
           </div>
 

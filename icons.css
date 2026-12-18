@@ -1,0 +1,14 @@
+/* Shared arrow shape for links, controls and booking details. */
+.arrow,
+.trust-list li::before {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.14em;
+  background: currentColor;
+  clip-path: polygon(0 44%, 76% 44%, 48% 16%, 56% 8%, 98% 50%, 56% 92%, 48% 84%, 76% 56%, 0 56%);
+  forced-color-adjust: none;
+}
+.arrow-left { transform: rotate(180deg); }
+.arrow-up { transform: rotate(-90deg); }
+.arrow-down { transform: rotate(90deg); }

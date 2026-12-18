@@ -7,8 +7,9 @@ function updateGallery() {
   const matching = cards.filter(card => activeFilter === 'all' || card.dataset.account === activeFilter);
   cards.forEach(card => { card.hidden = !matching.includes(card) || (!expanded && matching.indexOf(card) >= 6); });
   more.hidden = matching.length <= 6;
-  more.textContent = expanded ? 'Show less ↑' : `Explore all ${matching.length} videos ↓`;
-  document.querySelector('#gallery-count').textContent = `${String(Math.min(expanded ? matching.length : 6, matching.length)).padStart(2, '0')} / ${String(matching.length).padStart(2, '0')} videos`;
+  more.setAttribute('aria-expanded', String(expanded));
+  more.querySelector('.toggle-label').textContent = expanded ? 'Show less' : `Explore all ${matching.length} videos`;
+  document.querySelector('#gallery-count').textContent = `${String(Math.min(expanded ? matching.length : 6, matching.length)).padStart(2, '0')} of ${String(matching.length).padStart(2, '0')} videos`;
   document.querySelector('#gallery-status').textContent = `${cards.filter(card => !card.hidden).length} videos shown${activeFilter !== 'all' ? ' from @' + activeFilter : ''}.`;
 }
 filters.forEach(button => button.addEventListener('click', () => {
@@ -34,7 +35,7 @@ function showVideo(index) {
   iframe.allow = 'fullscreen; encrypted-media';
   iframe.allowFullscreen = true;
   shell.replaceChildren(iframe);
-  document.querySelector('#player-position').textContent = `${current + 1} / ${cards.length}`;
+  document.querySelector('#player-position').textContent = `${current + 1} of ${cards.length}`;
 }
 cards.forEach((card, index) => card.querySelector('.video-link').addEventListener('click', event => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal) return;
